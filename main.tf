@@ -4,5 +4,14 @@ resource "azurerm_chaos_studio_target" "chaos_studio_targets" {
   location           = each.value.location
   target_resource_id = each.value.target_resource_id
   target_type        = each.value.target_type
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
